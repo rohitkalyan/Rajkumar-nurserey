@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sree Rajkumar Nursery Gardens</title>
+<meta name="claude:search" content="Website and plant catalogue for a nursery in Kadiyam, Andhra Pradesh. Page through cycas, nolina, ZZ and snake plants in photos, compare plant heights against a person, choose sizes and send one combined enquiry on WhatsApp. Earthy bark, sand, clay and moss tones with a sliding photo opening screen.">
+<meta name="description" content="Cycas, nolina, ZZ plants and snake plants from Kadiyam, Rajahmundry. Choose sizes and request pricing on WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b281d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav">
+ <a class="brand" href="#hero">Sree Rajkumar<br>Nursery Gardens</a>
+ <a class="l" href="#plants">Plants</a><a class="l" href="#sizes">Size guide</a><a class="l" href="#photos">Photos</a><a class="l" href="#visit">Visit</a>
+ <button class="btn" id="bag" type="button">Enquiry <b id="count">0</b></button>
+</nav>
+<div id="dots" role="navigation" aria-label="Sections"><a href="#hero" aria-label="Top" class="on"></a><a href="#plants" aria-label="Plants"></a><a href="#sizes" aria-label="Size guide"></a><a href="#photos" aria-label="Photos"></a><a href="#visit" aria-label="Visit"></a></div>
+
+<main>
+<section id="hero">
+ <div class="sky" id="sky"></div>
+ <div class="leaves" id="leaves" aria-hidden="true"></div>
+ <svg class="fronds" id="fronds" aria-hidden="true"></svg>
+ <div class="copy">
+  <h1><span><i>Sree Rajkumar</i></span> <span><i>Nursery</i></span> <span><i>Gardens</i></span></h1>
+  <div class="sub">
+   <p>Specimen cycas and nolina, from knee-high to over 20 ft, and potted indoor plants. In Kadiyam, near Rajahmundry.</p>
+   <div class="acts"><a class="btn" href="#plants">See the plants</a><a class="btn ghost" href="https://wa.me/919849931113" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </div>
+  <div class="pager"><p id="hcap"></p><span id="bars" style="display:flex;gap:8px"></span><button id="pause" type="button" aria-label="Pause slideshow"><svg viewBox="0 0 16 16"><path d="M2 1H6V15H2ZM10 1H14V15H10Z"/></svg></button></div>
+ </div>
+</section>
+
+<section id="plants" class="band"><div class="wrap">
+ <div class="head"><h2>Plant collection</h2><p>Open a plant to see its photos, pick a size and add it to your enquiry.</p></div>
+ <div class="panels rise" id="panels"></div>
+</div></section>
+
+<section id="sizes" class="band"><div class="wrap">
+ <div class="head"><h2>How tall is it, really?</h2><p>Drag to compare a plant with a person 5½ ft tall. Drawings are a guide to height; every plant grows its own shape.</p></div>
+ <div class="guide">
+  <div class="ctl">
+   <div class="chips" id="gplant" role="radiogroup" aria-label="Plant"></div>
+   <div class="big"><small id="glabel">Height</small><span id="gval"></span></div>
+   <input type="range" id="gsize" min="0" max="7" value="4" step="1" aria-labelledby="glabel">
+   <button class="btn dark" id="gopen" type="button">Choose this size</button>
+  </div>
+  <svg id="stage" viewBox="0 0 800 520" role="img" aria-label="Drawing of the plant beside a person"></svg>
+ </div>
+</div></section>
+
+<section id="photos" class="band">
+ <div class="head"><h2>From the nursery</h2><div class="arrows"><button class="round" type="button" id="rprev" aria-label="Previous photo">←</button><button class="round" type="button" id="rnext" aria-label="Next photo">→</button></div></div>
+ <div class="reel" id="reel" tabindex="0" role="group" aria-label="Nursery photos"></div>
+ <div class="track"><span id="rnum"></span><div><i id="rfill"></i></div></div>
+</section>
+
+<section id="visit" class="band"><div class="wrap visit">
+ <div class="rise"><h2>Come and see them in Kadiyam</h2>
+  <address>Kadiyam, Rajahmundry<br>East Godavari District, Andhra Pradesh</address>
+  <button class="btn" type="button" id="bag2">Review your enquiry</button></div>
+ <div class="ways rise">
+  <a href="https://wa.me/919849931113" target="_blank" rel="noopener">+91 98499 31113<small>WhatsApp</small></a>
+  <a href="https://www.instagram.com/rajkumar94466/" target="_blank" rel="noopener">@rajkumar94466<small>Instagram</small></a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Kadiyam%2C%20Rajahmundry%2C%20Andhra%20Pradesh" target="_blank" rel="noopener">Find Kadiyam<small>Google Maps</small></a>
+ </div>
+</div></section>
+</main>
+<footer><span>Sree Rajkumar Nursery Gardens</span><div><button type="button" id="sound" aria-pressed="true">Sound on</button><button type="button" id="doprint">Print catalogue</button></div></footer>
+
+<dialog id="plant" aria-labelledby="pname"></dialog>
+<dialog id="cart" aria-labelledby="ctitle">
+ <button class="x" type="button" data-close aria-label="Close enquiry">×</button>
+ <div class="top"><h2 id="ctitle">Your enquiry</h2></div>
+ <div id="items"></div>
+ <div class="end" id="cend"><a class="btn dark" id="send" target="_blank" rel="noopener">Request pricing and availability</a><p>Opens WhatsApp with your list. You can review it before sending.</p></div>
+</dialog>
+<div id="print"></div>
+
+<script src="catalogue.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

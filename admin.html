@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manage photos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: file:; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light;--deep:#2b281d;--leaf:#5d6a3c;--sand:#ead9b8;--clay:#9d4d2e;--ink:#2b261b;--soft:#655c4b;--paper:#fbf8f1;--line:#ddd3c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Anek Telugu",system-ui,sans-serif;padding-bottom:110px}
+h1,h2,p{margin:0}h1{font-size:26px;line-height:1.1}h2{font-size:24px;line-height:1.15}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--deep);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+main{max-width:1180px;margin:auto;padding:28px max(4vw,16px);display:grid;gap:26px}
+.b{min-height:46px;border:0;border-radius:99px;padding:3px 20px 0;background:var(--sand);color:var(--deep);font-weight:650}
+.b.go{background:var(--clay);color:#fff}.b.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.b:disabled{opacity:.45;cursor:default}
+label{display:grid;gap:4px;font-weight:600}
+input:not([type=checkbox],[type=radio],[type=file]),textarea{width:100%;min-height:46px;border:1.5px solid #a99c83;border-radius:10px;background:#fff;padding:9px 12px 6px;font-weight:400}
+small{color:var(--soft);font-weight:400;font-size:15px}
+#connect{display:grid;gap:18px;max-width:620px}
+#connect ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#tabs button[aria-pressed=true]{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.ph{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;background:#e0d5be;display:block}
+.ph>div{padding:12px;display:grid;gap:8px}
+.ph .c{display:flex;align-items:center;gap:9px;font-weight:500;min-height:32px}
+.ph .c input{width:20px;height:20px;accent-color:var(--clay);margin:0}
+.ph .row{justify-content:space-between;flex-wrap:nowrap}
+.ph .b{min-height:44px;padding-inline:15px}
+.add{border:2px dashed #a99c83;border-radius:14px;min-height:230px;display:grid;place-content:center;justify-items:center;text-align:center;gap:4px;padding:18px;cursor:pointer;position:relative}
+.add.over,.add:hover{background:var(--sand)}
+.add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.add b{font-size:20px}
+details{border-top:1px solid var(--line);padding-top:16px}summary{font-size:20px;font-weight:650;cursor:pointer;min-height:44px}
+.form{display:grid;gap:14px;max-width:760px;padding-top:8px}
+#bar{position:fixed;inset:auto 0 0;background:var(--deep);color:#fff;padding:14px max(4vw,16px);display:flex;gap:12px 20px;align-items:center;justify-content:space-between}
+#bar p{overflow-wrap:anywhere}
+.err{color:#8f1d12;font-weight:600}#bar .err{color:#ffc9b8}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ph .row{flex-wrap:wrap}.ph>div{padding:9px}}
+</style>
+</head>
+<body>
+<header><h1>Manage photos and plants</h1><div class="row"><a href="index.html" style="color:inherit">View website</a><button class="b line" id="out" type="button" hidden>Disconnect</button></div></header>
+<main>
+<form id="connect">
+ <h2>Connect to your website</h2>
+ <p>You need a GitHub access key once per visit. It works like a password for this one repository, so don't share it.</p>
+ <ol>
+  <li>On GitHub, open Settings, Developer settings, Fine-grained tokens, then Generate new token.</li>
+  <li>Under Repository access, choose Only select repositories and pick this website.</li>
+  <li>Under Permissions, set Contents to Read and write. Copy the key and paste it below.</li>
+ </ol>
+ <div class="two"><label>GitHub username<input id="owner" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+ <label>Repository name<input id="repo" autocomplete="off" autocapitalize="none" spellcheck="false" required></label></div>
+ <label>Access key<input id="token" type="password" autocomplete="current-password" required><small>Kept in this browser tab only, and forgotten when you close it.</small></label>
+ <div class="row"><button class="b go" id="join">Connect</button><button class="b line" type="button" id="practice">Practise without saving</button></div>
+ <p id="cmsg" role="status"></p>
+</form>
+<section id="editor" hidden style="display:grid;gap:22px">
+ <div class="row" id="tabs"></div>
+ <div class="grid" id="grid"></div>
+ <details id="det"><summary>Plant name, sizes and care</summary><div class="form" id="form"></div></details>
+</section>
+</main>
+<div id="bar" hidden><p id="msg" role="status"></p><div class="row" style="flex:none"><button class="b go" id="save" type="button">Save to website</button></div></div>
+
+<script src="catalogue.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let data,cur=0,dirty=false,busy=false,hub=null,fileSha='',fresh=new Map(),gone=new Set();
+/* fresh: path -> {blob,url} for photos not uploaded yet; shown: previews of photos uploaded this visit */
+const shown=new Map(),say=(t,bad)=>{$('#msg').textContent=t;$('#msg').className=bad?'err':''};
+const store={get:()=>{try{return JSON.parse(sessionStorage.getItem('srn-admin'))}catch{return null}},set:v=>{try{v?sessionStorage.setItem('srn-admin',JSON.stringify(v)):sessionStorage.removeItem('srn-admin')}catch{}}};
+
+/* ---------- GitHub ---------- */
+async function api(path,opt={}){let r;
+ try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(hub.owner)}/${encodeURIComponent(hub.repo)}${path}`,{method:opt.method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+hub.token},body:opt.body&&JSON.stringify(opt.body)})}
+ catch{throw Error('Could not reach GitHub. Check your internet connection and try again.')}
+ if(r.ok)return r.json();
+ throw Error({401:'GitHub did not accept the access key. It may be mistyped or expired.',403:'This access key is not allowed to do that. Set Contents to Read and write.',404:'Repository not found. Check the username and repository name, and that the access key includes this repository.',409:'The website changed while saving. Try again.',422:'GitHub could not save this change. Reload this page and try again.'}[r.status]||`GitHub answered with error ${r.status}. Try again in a minute.`)}
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+const readText=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const parse=t=>JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+async function connect(h){hub=h;const info=await api('');hub.branch=info.default_branch;
+ const f=await api('/contents/catalogue.js?ref='+encodeURIComponent(hub.branch));fileSha=f.sha;data=parse(readText(f.content));store.set({owner:h.owner,repo:h.repo,token:h.token});start()}
+async function saveAll(){
+ const head=(await api('/git/ref/heads/'+enc(hub.branch))).object.sha,base=(await api('/git/commits/'+head)).tree.sha;
+ const now=await api('/contents/catalogue.js?ref='+head);
+ if(now.sha!==fileSha)throw Error('The website was changed from another device. Reload this page, then make your changes again.');
+ const tree=[{path:'catalogue.js',mode:'100644',type:'blob',content:'window.CATALOGUE = '+JSON.stringify(data,null,1)+';\n'}];
+ let k=0;for(const [path,f] of fresh){say(`Uploading photo ${++k} of ${fresh.size}…`);f.sha??=(await api('/git/blobs',{method:'POST',body:{content:await b64(f.blob),encoding:'base64'}})).sha;tree.push({path,mode:'100644',type:'blob',sha:f.sha})}
+ if(gone.size){const have=new Set((await api(`/git/trees/${base}?recursive=1`)).tree.map(t=>t.path));for(const path of gone)if(have.has(path))tree.push({path,mode:'100644',type:'blob',sha:null})}
+ say('Saving…');
+ const t=await api('/git/trees',{method:'POST',body:{base_tree:base,tree}});
+ const c=await api('/git/commits',{method:'POST',body:{message:'Update plants and photos',tree:t.sha,parents:[head]}});
+ await api('/git/refs/heads/'+enc(hub.branch),{method:'PATCH',body:{sha:c.sha,force:false}});
+ fileSha=t.tree.find(x=>x.path==='catalogue.js').sha;for(const [p,f] of fresh)shown.set(p,f.url);fresh.clear();gone.clear()}
+
+/* ---------- editor ---------- */
+const url=p=>fresh.get(p)?.url||shown.get(p)||p,touch=()=>{dirty=true;$('#save').disabled=!hub||busy;say(hub?'You have unsaved changes.':'Practice mode: nothing is saved.')};
+function start(){$('#connect').hidden=true;$('#editor').hidden=false;$('#bar').hidden=false;$('#out').hidden=false;cur=0;dirty=false;$('#save').disabled=true;say(hub?'Connected. Changes go live after you save.':'Practice mode: nothing is saved.');draw()}
+const optText=o=>Object.entries(o).map(([k,v])=>`${k}: ${v.join(', ')}`).join('\n');
+const optRead=t=>Object.fromEntries(t.split('\n').map(l=>{const c=l.indexOf(':');return c>0?[l.slice(0,c).trim(),l.slice(c+1).split(',').map(x=>x.trim()).filter(Boolean)]:[]}).filter(([k,v])=>k&&v.length));
+function draw(){const p=data.plants[cur];
+ $('#tabs').innerHTML=data.plants.map((q,i)=>`<button class="b" type="button" data-tab="${i}" aria-pressed="${i===cur}">${esc(q.name||'New plant')} (${q.photos.length})</button>`).join('')+'<button class="b line" type="button" id="newp">Add a plant</button>';
+ $('#det').hidden=!p;if(!p){$('#grid').innerHTML='';return}
+ $('#grid').innerHTML=`<div class="add" id="drop"><b>Add photos</b><small>Tap to choose, or drop them here. They are resized for you.</small><input type="file" id="files" accept="image/*" multiple aria-label="Add photos"></div>`+p.photos.map((f,j)=>`<div class="ph"><img src="${esc(url(f.src))}" alt="${esc(f.label)}"><div>
+  <label>Caption<input data-cap="${j}" id="cap${j}" value="${esc(f.label)}"></label>
+  <label class="c"><input type="radio" name="cover" data-cover="${j}" ${p.cover===f.src?'checked':''}>Main photo</label>
+  <label class="c"><input type="checkbox" data-list="gallery" data-j="${j}" ${data.gallery.includes(f.src)?'checked':''}>Show in gallery</label>
+  <label class="c"><input type="checkbox" data-list="hero" data-j="${j}" ${data.hero.includes(f.src)?'checked':''}>Show on opening screen</label>
+  <div class="row"><button class="b" type="button" data-move="-1" data-j="${j}" aria-label="Move earlier" ${j?'':'disabled'}>←</button><button class="b" type="button" data-move="1" data-j="${j}" aria-label="Move later" ${j<p.photos.length-1?'':'disabled'}>→</button><button class="b line" type="button" data-del="${j}">Remove</button></div></div></div>`).join('');
+ const F=(k,l,v,h='')=>`<label>${l}<input data-f="${k}" id="f-${k}" value="${esc(v)}">${h&&`<small>${h}</small>`}</label>`;
+ $('#form').innerHTML=`<div class="two">${F('name','Plant name',p.name)}${F('alt','Other name',p.alt)}</div>${F('range','Size line on the card',p.range,'For example: 1–8 ft trunk')}
+ <label>Choices for customers<textarea data-f="opts" id="f-opts" rows="4">${esc(optText(p.opts))}</textarea><small>One choice per line, for example: Pot size: 6″, 8″, 10″</small></label>
+ <div class="two">${['Water','Light','Soil','Place'].map((l,k)=>F('care'+k,l,p.care[k]||'')).join('')}</div>
+ <label>Note<textarea data-f="note" id="f-note" rows="2">${esc(p.note)}</textarea></label>
+ <div class="row"><button class="b line" type="button" id="delp">Remove this plant</button></div>`}
+/* two-tap confirmation, because browser pop-ups can be blocked */
+const sure=(b,t)=>{if(b.dataset.sure)return true;b.dataset.sure=1;const was=b.textContent;b.textContent=t;b.classList.add('go');b.classList.remove('line');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=was;b.classList.remove('go');b.classList.add('line')}},4000);return false};
+function drop(path){fresh.has(path)?(URL.revokeObjectURL(fresh.get(path).url),fresh.delete(path)):gone.add(path);data.gallery=data.gallery.filter(s=>s!==path);data.hero=data.hero.filter(s=>s!==path)}
+async function shrink(file){const im=await createImageBitmap(file,{imageOrientation:'from-image'}),k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);im.close();return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82))}
+async function take(files){if(busy)return;const p=data.plants[cur],bad=[];let k=0;busy=true;
+ for(const f of files){say(`Preparing photo ${++k} of ${files.length}…`);
+  try{const blob=await shrink(f),path=`images/${p.key}-${Date.now().toString(36)}${k}.jpg`;fresh.set(path,{blob,url:URL.createObjectURL(blob)});
+   p.photos.push({src:path,label:(f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().match(/^(?!img|dsc|pxl|whatsapp|image|\d)[^\d]{3,40}$/i)||['New photo'])[0]});p.cover||=path}catch{bad.push(f.name)}}
+ busy=false;touch();draw();if(bad.length)say(`Could not read ${bad.join(', ')}. Save it as JPG or PNG and try again.`,true)}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset,p=data?.plants[cur];
+ if(d.tab){cur=+d.tab;draw()}
+ else if(d.move){const j=+d.j,k=j+ +d.move;[p.photos[j],p.photos[k]]=[p.photos[k],p.photos[j]];touch();draw()}
+ else if(d.del){if(!sure(b,'Tap again'))return;const [f]=p.photos.splice(+d.del,1);drop(f.src);if(p.cover===f.src)p.cover=p.photos[0]?.src||'';touch();draw()}
+ else if(b.id==='newp'){let k=1;while(data.plants.some(q=>q.key==='plant-'+k))k++;data.plants.push({key:'plant-'+k,name:'',alt:'',range:'',care:[],note:'',opts:{'Pot size':['6″','8″','10″']},cover:'',photos:[]});cur=data.plants.length-1;touch();draw();$('#det').open=true;$('#f-name').focus()}
+ else if(b.id==='delp'){if(!sure(b,'Tap again to remove plant and its photos'))return;for(const f of p.photos)drop(f.src);data.plants.splice(cur,1);cur=Math.max(0,cur-1);touch();draw()}
+ else if(b.id==='practice'){hub=null;data=structuredClone(self.CATALOGUE);start()}
+ else if(b.id==='out'){if(dirty&&!sure(b,'Discard changes?'))return;store.set(null);dirty=false;location.reload()}
+ else if(b.id==='save'){const odd=data.plants.findIndex(q=>!q.name.trim()||!q.photos.length);if(odd>=0){cur=odd;draw();return say('Each plant needs a name and at least one photo.',true)}
+  busy=true;b.disabled=true;$('#editor').inert=true;try{await saveAll();dirty=false;say('Saved. The website updates in a minute or two; refresh it if you still see the old photos.')}catch(x){say(x.message,true);b.disabled=false}busy=false;$('#editor').inert=false}});
+document.addEventListener('input',e=>{const d=e.target.dataset,p=data?.plants[cur],v=e.target.value;
+ if(d.cap){p.photos[d.cap].label=v;touch()}
+ else if(d.f){if(d.f==='opts')p.opts=optRead(v);else if(d.f.startsWith('care')){const c=[0,1,2,3].map(k=>$('#f-care'+k).value.trim());while(c.length&&!c.at(-1))c.pop();p.care=c}else p[d.f]=v;if(d.f==='name')$(`[data-tab="${cur}"]`).textContent=`${v||'New plant'} (${p.photos.length})`;touch()}});
+document.addEventListener('change',e=>{const d=e.target.dataset,p=data?.plants[cur];
+ if(e.target.id==='files')take([...e.target.files]);
+ else if(d.cover){p.cover=p.photos[d.cover].src;touch()}
+ else if(d.list){const s=p.photos[d.j].src,l=data[d.list];data[d.list]=e.target.checked?[...l,s]:l.filter(x=>x!==s);touch()}});
+document.addEventListener('dragover',e=>{e.preventDefault();$('#drop')?.classList.toggle('over',!!e.target.closest?.('#drop'))});
+document.addEventListener('drop',e=>{e.preventDefault();$('#drop')?.classList.remove('over');if(e.target.closest?.('#drop'))take([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')))});
+addEventListener('beforeunload',e=>{if(dirty&&hub)e.preventDefault()});
+
+const tryIt=async h=>{$('#join').disabled=true;$('#cmsg').className='';$('#cmsg').textContent='Connecting…';try{await connect(h);$('#token').value=''}catch(x){hub=null;$('#cmsg').textContent=x.message||'Could not open the catalogue.';$('#cmsg').className='err'}$('#join').disabled=false};
+$('#connect').onsubmit=e=>{e.preventDefault();tryIt({owner:$('#owner').value.trim(),repo:$('#repo').value.trim(),token:$('#token').value.trim()})};
+/* on GitHub Pages the address already says which repository this is */
+const g=location.hostname.match(/^(.+)\.github\.io$/);if(g){$('#owner').value=g[1];const first=location.pathname.split('/')[1];$('#repo').value=first&&!first.endsWith('.html')?first:location.hostname}
+const kept=store.get();if(kept){$('#owner').value=kept.owner;$('#repo').value=kept.repo;tryIt(kept)}
+}
+</script>
+</body>
+</html>
